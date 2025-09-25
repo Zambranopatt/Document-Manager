@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Document Manager</span>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search documents...">
+                </div>
+                <div class="user-actions">
+                    <button class="btn" id="uploadBtn">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        Upload
+                    </button>
+                    <button class="btn" id="newFolderBtn">
+                        <i class="fas fa-folder-plus"></i>
+                        New Folder
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Folders</h3>
+                    <ul class="sidebar-menu" id="foldersList">
+                        <!-- Folders will be dynamically added here -->
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">File Types</h3>
+                    <ul class="sidebar-menu" id="fileTypesList">
+                        <!-- File types will be dynamically added here -->
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Document Area -->
+            <main class="document-area">
+                <div class="folder-structure">
+                    <div class="folder-path" id="folderPath">
+                        <!-- Folder path will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <div class="area-header">
+                    <h2 class="area-title" id="currentFolderTitle">All Documents</h2>
+                    <div class="view-options">
+                        <button class="view-btn active" id="gridView"><i class="fas fa-th"></i></button>
+                        <button class="view-btn" id="listView"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+
+                <div class="documents-grid" id="documentsContainer">
+                    <!-- Documents will be dynamically added here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Upload Document</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="dropArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop files here or click to browse</p>
+                    <input type="file" id="fileInput" multiple style="display: none;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="uploadFolder">Upload to Folder</label>
+                    <select id="uploadFolder" class="form-control">
+                        <!-- Folders will be dynamically added here -->
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelUpload">Cancel</button>
+                <button class="btn-primary" id="confirmUpload">Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Folder Modal -->
+    <div class="modal" id="folderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Folder</h3>
+                <button class="close-btn" id="closeFolderModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="folderName">Folder Name</label>
+                    <input type="text" id="folderName" class="form-control" placeholder="Enter folder name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="parentFolder">Parent Folder</label>
+                    <select id="parentFolder" class="form-control">
+                        <!-- Folders will be dynamically added here -->
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelFolder">Cancel</button>
+                <button class="btn-primary" id="confirmFolder">Create Folder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Document uploaded successfully!</span>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
